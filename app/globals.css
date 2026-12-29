@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-card: #111111;
+  --color-raised: #1a1a1a;
+  --color-line: #262626;
+  --color-body: #d4d4d4;
+  --color-muted: #a3a3a3;
+  /* Success only: verified, qualified, moving up. Matches the light on the AirPods case. */
+  --color-success: #4ade80;
+  --color-danger: #f87171;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  color-scheme: dark;
+  background: #000000;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #000000;
+  color: var(--color-body);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  color: #ffffff;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+
+a, button, select, summary, label { touch-action: manipulation; }
+
+:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@layer components {
+  .card {
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: 16px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 8px;
+    border: 1px solid #525252;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 150ms, border-color 150ms, transform 150ms var(--ease-settle);
+  }
+  .btn:hover { background: #1f1f1f; border-color: #737373; }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: #ffffff; border-color: #ffffff; color: #000000; }
+  .btn-primary:hover { background: #e5e5e5; border-color: #e5e5e5; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .field {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid #737373;
+    background: #000000;
+    color: #ffffff;
+    font-size: 16px;
+  }
+  .field:disabled { opacity: 0.6; }
+  .field[aria-invalid="true"] { border-color: var(--color-danger); }
+  .skeleton { background: #1f1f1f; border-radius: 8px; animation: pulse-soft 1.6s ease-in-out infinite; }
+  /* Plays once when a number changes (the element is keyed by its value). */
+  .bump { display: inline-block; animation: bump 350ms var(--ease-settle); }
+}
+
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+details summary svg { transition: transform 200ms var(--ease-settle); }
+details[open] summary svg { transform: rotate(180deg); }
+
+@keyframes bump {
+  from { transform: translateY(-6px); opacity: 0.3; }
+}
+@keyframes pulse-soft {
+  50% { opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
